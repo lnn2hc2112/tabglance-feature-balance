@@ -1,14 +1,17 @@
-# GLANCE and TabGLANCE on Adult Income
+# GLANCE, TabGLANCE, and FTB-TabGLANCE on Adult Income
 
 Minimal reproducible repository for comparing:
 
 1. **GLANCE Global**, using DiCE as the local counterfactual generator.
 2. **TabGLANCE**, using pretrained TabCF encoder/decoder models and an optional
    latent-aware cluster merge.
+3. **FTB-TabGLANCE**, a TabGLANCE extension that diversifies the TabCF
+   candidate pool and re-selects global actions using effectiveness, cost,
+   numerical/categorical feature-type balance, and constraint violations.
 
-The repository contains only the runtime code, processed Adult data, pretrained
-artifacts, progress/timing instrumentation, and the two reference experiment
-logs needed for this comparison.
+The repository contains the runtime code, processed Adult data, pretrained
+artifacts, progress/timing instrumentation, reference GLANCE/TabGLANCE logs,
+and the source needed to reproduce FTB experiments without retraining.
 
 ## Reference results
 
@@ -32,7 +35,10 @@ actionability.
 ├── GLANCE/
 │   ├── run_glance_baseline_adult.py
 │   ├── run_tabglance_adult.py
+│   ├── actionable_tabglance/        # FTB selection and evaluation runtime
+│   ├── FEATURE_TYPE_BIAS_AWARE_TABGLANCE_RUN_GUIDE.md
 │   ├── scripts/check_environment.py
+│   ├── scripts/sanity_check_actionable_selection.py
 │   └── src/glance/
 ├── TABCF/
 │   ├── data/adult/
@@ -133,6 +139,42 @@ python -u run_tabglance_adult.py \
 Both commands should finish with `GLOBAL EFFECTIVENESS` and
 `MEAN RECOURSE COST` and no traceback.
 
+### FTB-TabGLANCE smoke test
+
+This command validates candidate diversification, FTB re-selection, and all
+structured output files. Its metrics are not research results because it uses
+only 5 optimization iterations.
+
+```bash
+cd GLANCE
+mkdir -p outputs
+python scripts/sanity_check_actionable_selection.py
+
+RUN_ID="ftb_smoke_i3_f2_cfs2_iter5_jitter005_seed42_$(date +%Y%m%d_%H%M%S)"
+
+python -u -m actionable_tabglance.run_actionable_tabglance \
+  --dataset adult \
+  --model tabcf-mlp \
+  --candidate-generator tabcf \
+  --initial-clusters 3 \
+  --final-clusters 2 \
+  --n-local-cfs 2 \
+  --max-iter 5 \
+  --latent-weight 0.5 \
+  --latent-jitter-std 0.05 \
+  --selection-strategies max-eff feature-type-bias-aware \
+  --effectiveness-weight 1.0 \
+  --cost-weight 0.2 \
+  --balance-weight 0.5 \
+  --constraint-weight 0.1 \
+  --relative-effectiveness-threshold 0.90 \
+  --seed 42 \
+  --device cpu \
+  --run-name "$RUN_ID" \
+  --output-dir outputs \
+  --save-candidate-pools
+```
+
 ## Full GLANCE run with realtime progress and log
 
 ```bash
@@ -173,6 +215,45 @@ caffeinate -dims python -u run_tabglance_adult.py \
 `python -u` provides unbuffered output, `2>&1 | tee` displays progress while
 saving the complete log, and `caffeinate -dims` prevents macOS sleep during the
 run.
+
+## Full FTB-TabGLANCE run with realtime progress and log
+
+```bash
+cd GLANCE
+mkdir -p outputs
+set -o pipefail
+
+RUN_ID="ftb_adult_i100_f4_cfs10_iter250_latent05_jitter005_rho090_bw050_cw010_seed42_$(date +%Y%m%d_%H%M%S)"
+
+caffeinate -dims python -u -m actionable_tabglance.run_actionable_tabglance \
+  --dataset adult \
+  --model tabcf-mlp \
+  --candidate-generator tabcf \
+  --initial-clusters 100 \
+  --final-clusters 4 \
+  --n-local-cfs 10 \
+  --max-iter 250 \
+  --latent-weight 0.5 \
+  --latent-jitter-std 0.05 \
+  --selection-strategies max-eff feature-type-bias-aware \
+  --effectiveness-weight 1.0 \
+  --cost-weight 0.2 \
+  --balance-weight 0.5 \
+  --constraint-weight 0.1 \
+  --relative-effectiveness-threshold 0.90 \
+  --numerical-change-tolerance-ratio 0.0001 \
+  --numerical-change-absolute-tolerance 0.000001 \
+  --seed 42 \
+  --device cpu \
+  --run-name "$RUN_ID" \
+  --output-dir outputs \
+  --save-candidate-pools \
+  2>&1 | tee "outputs/${RUN_ID}.log"
+```
+
+The complete explanation of the score, candidate-pool diversification,
+monitoring commands, and generated files is in
+[`GLANCE/FEATURE_TYPE_BIAS_AWARE_TABGLANCE_RUN_GUIDE.md`](GLANCE/FEATURE_TYPE_BIAS_AWARE_TABGLANCE_RUN_GUIDE.md).
 
 ## Results
 

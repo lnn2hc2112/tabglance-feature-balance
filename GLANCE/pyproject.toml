@@ -4,7 +4,7 @@ version = "0.0.1"
 authors = [
   { name="AutoFairAthenaRC contributors" },
 ]
-description = "GLANCE and TabGLANCE runtime package for Adult Income experiments"
+description = "GLANCE, TabGLANCE, and FTB-TabGLANCE runtime for Adult Income experiments"
 readme = "README.md"
 requires-python = ">=3.9"
 classifiers = [
