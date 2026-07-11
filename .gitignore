@@ -1,0 +1,38 @@
+# macOS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Environments and secrets
+.env
+.env.*
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Generated experiment outputs (curated reference results live in /results)
+GLANCE/outputs/
+GLANCE/outputs_smoke_ftb/
+outputs/
+TABCF/counterfactual_results/
+
+# Large reproducible intermediate arrays
+TABCF/**/train_z.npy
+TABCF/**/test_z.npy
+

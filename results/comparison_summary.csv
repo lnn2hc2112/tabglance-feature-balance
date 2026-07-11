@@ -1,0 +1,8 @@
+source,method,effectiveness,mean_recourse_cost,mean_feature_type_bias,notes
+glance_global,GLANCE Global - DiCE,1.0000000000,4.7030,0.25000,"4 numerical-only capital.gain actions; unrestricted features; seed 13"
+tabglance_iter250,TabGLANCE,0.9925942383,10.8639,0.40625,"Bias recalculated with the comparable normalized definition; seed 13"
+ftb,TabGLANCE max-eff on FTB pool,0.9856328223,13.2795227358,0.28125,"Diversified candidate pool; seed 42"
+ftb,FTB-TabGLANCE,0.9434199807,10.9967428001,0.18750,"4 mixed numerical/categorical actions; seed 42"
+actionable,TabGLANCE max-eff on actionable pool,0.9660816115,12.0966667141,0.31250,"Comparable bias recalculated from selected actions; violation rate 1.0; seed 42"
+actionable,Actionable-TabGLANCE score,0.9411982522,12.3101069978,0.28125,"Comparable bias recalculated from selected actions; violation rate 1.0; seed 42"
+actionable,Actionable-TabGLANCE filter,0.9610456935,12.9173171849,0.28125,"Comparable bias recalculated from selected actions; violation rate 1.0; seed 42"

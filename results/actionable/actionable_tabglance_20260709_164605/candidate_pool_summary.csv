@@ -1,0 +1,5 @@
+cluster_id,candidate_count,valid_candidate_count,min_violation_count,max_effectiveness,min_cost,hard_violation_features
+30,230,0,2,0.9640371229698376,3.455535491240987,"age,marital.status,native.country,relationship"
+46,270,0,2,0.9882242110221385,6.447017982016011,"age,marital.status,native.country"
+64,200,0,2,0.7512062093559891,4.15168583703663,"age,native.country,relationship"
+90,300,0,2,0.7099577849515769,7.380009501412324,"age,marital.status,native.country,relationship,sex"

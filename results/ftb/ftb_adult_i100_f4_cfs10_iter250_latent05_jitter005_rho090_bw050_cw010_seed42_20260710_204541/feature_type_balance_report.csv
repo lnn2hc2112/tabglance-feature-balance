@@ -1,0 +1,9 @@
+selection_strategy,method_name,cluster_id,cluster_size,action_id,effectiveness,relative_effectiveness,cost,numerical_changed_count,categorical_changed_count,numerical_sparsity,categorical_sparsity,feature_type_bias,feature_type_balance_score,violation_count,ftb_score,ftb_eligible,ftb_gate_fallback
+max-eff,TabGLANCE-max-eff,0,2829,2,0.6861081654294804,1.0,8.948886422477997,2,3,0.5,0.375,0.125,0.875,2,0.430315553933448,True,False
+max-eff,TabGLANCE-max-eff,46,2226,250,0.9847259658580413,1.0,16.87996234052502,3,3,0.75,0.375,0.375,0.625,2,0.5851913048659043,True,False
+max-eff,TabGLANCE-max-eff,88,4618,218,0.9987007362494587,1.0,20.922401482288766,4,4,1.0,0.5,0.5,0.5,3,0.4737007362494587,True,False
+max-eff,TabGLANCE-max-eff,90,3830,41,0.624804177545692,1.0,17.972682373940557,2,3,0.5,0.375,0.125,0.875,2,0.29591697738409406,True,False
+feature-type-bias-aware,FTB-TabGLANCE,0,2829,2,0.6861081654294804,1.0,8.948886422477997,2,3,0.5,0.375,0.125,0.875,2,0.430315553933448,True,False
+feature-type-bias-aware,FTB-TabGLANCE,46,2226,233,0.9645103324348607,0.9794708029197081,16.381604586020135,3,4,0.75,0.5,0.25,0.75,3,0.6102409114588907,True,False
+feature-type-bias-aware,FTB-TabGLANCE,88,4618,365,0.9196621914248593,0.9208586296617519,11.299664244833876,3,4,0.75,0.5,0.25,0.75,3,0.6335737107617863,True,False
+feature-type-bias-aware,FTB-TabGLANCE,90,3830,6,0.5869451697127938,0.93940660259089,14.788295856438145,2,3,0.5,0.375,0.125,0.875,2,0.3251415343396707,True,False

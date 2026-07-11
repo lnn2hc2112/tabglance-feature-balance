@@ -1,0 +1,5 @@
+cluster_id,candidate_count,valid_candidate_count,min_violation_count,max_effectiveness,min_cost,ftb_eligible_candidate_count,min_feature_type_bias,min_eligible_feature_type_bias,hard_violation_features
+0,110,0,2,0.6861081654294804,4.013234316993213,2,0.125,0.125,"age,native.country,relationship"
+46,350,0,2,0.9847259658580413,6.480898095777918,15,0.125,0.25,"age,marital.status,native.country,relationship"
+88,450,0,2,0.9987007362494587,4.027293255362577,2,0.125,0.25,"age,marital.status,native.country,race,relationship,sex"
+90,90,0,2,0.624804177545692,8.492157954360028,18,0.125,0.125,"age,native.country,relationship"

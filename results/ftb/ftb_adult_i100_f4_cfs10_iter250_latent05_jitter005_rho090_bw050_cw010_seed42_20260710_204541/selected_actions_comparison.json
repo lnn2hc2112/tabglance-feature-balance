@@ -1,0 +1,804 @@
+{
+  "max-eff": [
+    {
+      "cluster_id": 0,
+      "cluster_size": 2829,
+      "action_id": 2,
+      "selected_action": {
+        "age": 10.949419069730318,
+        "capital.gain": 0.0,
+        "capital.loss": 0.0,
+        "hours.per.week": 46.41212854003906,
+        "workclass": "-",
+        "education": "Bachelors",
+        "marital.status": "-",
+        "occupation": "Prof-specialty",
+        "relationship": "-",
+        "race": "-",
+        "sex": "-",
+        "native.country": "Other"
+      },
+      "changed_features": [
+        "age",
+        "education",
+        "hours.per.week",
+        "native.country",
+        "occupation"
+      ],
+      "changes": {
+        "age": {
+          "type": "numerical",
+          "value": 10.949419069730318
+        },
+        "hours.per.week": {
+          "type": "numerical",
+          "value": 46.41212854003906
+        },
+        "education": {
+          "type": "categorical",
+          "value": "Bachelors"
+        },
+        "occupation": {
+          "type": "categorical",
+          "value": "Prof-specialty"
+        },
+        "native.country": {
+          "type": "categorical",
+          "value": "Other"
+        }
+      },
+      "n_flipped": 1941,
+      "effectiveness": 0.6861081654294804,
+      "recourse_cost_sum": 17369.78854602979,
+      "cost": 8.948886422477997,
+      "numerical_changed_count": 2,
+      "categorical_changed_count": 3,
+      "numerical_sparsity": 0.5,
+      "categorical_sparsity": 0.375,
+      "feature_type_bias": 0.125,
+      "feature_type_balance_score": 0.875,
+      "violation_count": 2,
+      "violation_features": [
+        "age",
+        "native.country"
+      ],
+      "semi_actionable_features": [
+        "education",
+        "occupation"
+      ],
+      "weakly_actionable_features": [],
+      "actionable_features": [
+        "hours.per.week"
+      ],
+      "non_actionable_features": [],
+      "sensitive_features": [
+        "native.country"
+      ],
+      "immutable_or_restricted_features": [
+        "age",
+        "native.country"
+      ],
+      "dataset_specific_non_actionable_features": [],
+      "soft_warnings": [
+        "hours.per.week change greater than 40"
+      ],
+      "normalized_cost": 0.6331297241468283,
+      "normalized_violation_count": 0.6666666666666666,
+      "relative_effectiveness": 1.0,
+      "ftb_eligible": true,
+      "score": -0.44051777939988535,
+      "ftb_score": 0.430315553933448,
+      "selection_strategy": "max-eff",
+      "method_name": "TabGLANCE-max-eff"
+    },
+    {
+      "cluster_id": 46,
+      "cluster_size": 2226,
+      "action_id": 250,
+      "selected_action": {
+        "age": 10.088471730550133,
+        "capital.gain": 0.0,
+        "capital.loss": 3278.5017903645835,
+        "hours.per.week": 50.99707794189453,
+        "workclass": "-",
+        "education": "Masters",
+        "marital.status": "-",
+        "occupation": "Exec-managerial",
+        "relationship": "-",
+        "race": "-",
+        "sex": "-",
+        "native.country": "Other"
+      },
+      "changed_features": [
+        "age",
+        "capital.loss",
+        "education",
+        "hours.per.week",
+        "native.country",
+        "occupation"
+      ],
+      "changes": {
+        "age": {
+          "type": "numerical",
+          "value": 10.088471730550133
+        },
+        "capital.loss": {
+          "type": "numerical",
+          "value": 3278.5017903645835
+        },
+        "hours.per.week": {
+          "type": "numerical",
+          "value": 50.99707794189453
+        },
+        "education": {
+          "type": "categorical",
+          "value": "Masters"
+        },
+        "occupation": {
+          "type": "categorical",
+          "value": "Exec-managerial"
+        },
+        "native.country": {
+          "type": "categorical",
+          "value": "Other"
+        }
+      },
+      "n_flipped": 2192,
+      "effectiveness": 0.9847259658580413,
+      "recourse_cost_sum": 37000.87745043084,
+      "cost": 16.87996234052502,
+      "numerical_changed_count": 3,
+      "categorical_changed_count": 3,
+      "numerical_sparsity": 0.75,
+      "categorical_sparsity": 0.375,
+      "feature_type_bias": 0.375,
+      "feature_type_balance_score": 0.625,
+      "violation_count": 2,
+      "violation_features": [
+        "age",
+        "native.country"
+      ],
+      "semi_actionable_features": [
+        "education",
+        "occupation"
+      ],
+      "weakly_actionable_features": [
+        "capital.loss"
+      ],
+      "actionable_features": [
+        "hours.per.week"
+      ],
+      "non_actionable_features": [],
+      "sensitive_features": [
+        "native.country"
+      ],
+      "immutable_or_restricted_features": [
+        "age",
+        "native.country"
+      ],
+      "dataset_specific_non_actionable_features": [],
+      "soft_warnings": [
+        "hours.per.week change greater than 40",
+        "very large capital.loss change"
+      ],
+      "normalized_cost": 0.8101733049606848,
+      "normalized_violation_count": 0.5,
+      "relative_effectiveness": 1.0,
+      "ftb_eligible": true,
+      "score": -0.17730869513409564,
+      "ftb_score": 0.5851913048659043,
+      "selection_strategy": "max-eff",
+      "method_name": "TabGLANCE-max-eff"
+    },
+    {
+      "cluster_id": 88,
+      "cluster_size": 4618,
+      "action_id": 218,
+      "selected_action": {
+        "age": 15.405509948730469,
+        "capital.gain": -113.99999999973554,
+        "capital.loss": 4034.165771484375,
+        "hours.per.week": 58.99998474121094,
+        "workclass": "-",
+        "education": "Masters",
+        "marital.status": "Divorced",
+        "occupation": "Exec-managerial",
+        "relationship": "-",
+        "race": "-",
+        "sex": "-",
+        "native.country": "Other"
+      },
+      "changed_features": [
+        "age",
+        "capital.gain",
+        "capital.loss",
+        "education",
+        "hours.per.week",
+        "marital.status",
+        "native.country",
+        "occupation"
+      ],
+      "changes": {
+        "age": {
+          "type": "numerical",
+          "value": 15.405509948730469
+        },
+        "capital.gain": {
+          "type": "numerical",
+          "value": -113.99999999973554
+        },
+        "capital.loss": {
+          "type": "numerical",
+          "value": 4034.165771484375
+        },
+        "hours.per.week": {
+          "type": "numerical",
+          "value": 58.99998474121094
+        },
+        "education": {
+          "type": "categorical",
+          "value": "Masters"
+        },
+        "marital.status": {
+          "type": "categorical",
+          "value": "Divorced"
+        },
+        "occupation": {
+          "type": "categorical",
+          "value": "Exec-managerial"
+        },
+        "native.country": {
+          "type": "categorical",
+          "value": "Other"
+        }
+      },
+      "n_flipped": 4612,
+      "effectiveness": 0.9987007362494587,
+      "recourse_cost_sum": 96494.1156363158,
+      "cost": 20.922401482288766,
+      "numerical_changed_count": 4,
+      "categorical_changed_count": 4,
+      "numerical_sparsity": 1.0,
+      "categorical_sparsity": 0.5,
+      "feature_type_bias": 0.5,
+      "feature_type_balance_score": 0.5,
+      "violation_count": 3,
+      "violation_features": [
+        "age",
+        "marital.status",
+        "native.country"
+      ],
+      "semi_actionable_features": [
+        "education",
+        "occupation"
+      ],
+      "weakly_actionable_features": [
+        "capital.gain",
+        "capital.loss"
+      ],
+      "actionable_features": [
+        "hours.per.week"
+      ],
+      "non_actionable_features": [
+        "marital.status"
+      ],
+      "sensitive_features": [
+        "native.country"
+      ],
+      "immutable_or_restricted_features": [
+        "age",
+        "native.country"
+      ],
+      "dataset_specific_non_actionable_features": [],
+      "soft_warnings": [
+        "hours.per.week change greater than 40",
+        "very large capital.loss change"
+      ],
+      "normalized_cost": 1.0,
+      "normalized_violation_count": 0.75,
+      "relative_effectiveness": 1.0,
+      "ftb_eligible": true,
+      "score": -0.7012992637505413,
+      "ftb_score": 0.4737007362494587,
+      "selection_strategy": "max-eff",
+      "method_name": "TabGLANCE-max-eff"
+    },
+    {
+      "cluster_id": 90,
+      "cluster_size": 3830,
+      "action_id": 41,
+      "selected_action": {
+        "age": 44.85777893066406,
+        "capital.gain": 0.0,
+        "capital.loss": 0.0,
+        "hours.per.week": 88.64999033610026,
+        "workclass": "-",
+        "education": "Masters",
+        "marital.status": "-",
+        "occupation": "Craft-repair",
+        "relationship": "-",
+        "race": "-",
+        "sex": "-",
+        "native.country": "Other"
+      },
+      "changed_features": [
+        "age",
+        "education",
+        "hours.per.week",
+        "native.country",
+        "occupation"
+      ],
+      "changes": {
+        "age": {
+          "type": "numerical",
+          "value": 44.85777893066406
+        },
+        "hours.per.week": {
+          "type": "numerical",
+          "value": 88.64999033610026
+        },
+        "education": {
+          "type": "categorical",
+          "value": "Masters"
+        },
+        "occupation": {
+          "type": "categorical",
+          "value": "Craft-repair"
+        },
+        "native.country": {
+          "type": "categorical",
+          "value": "Other"
+        }
+      },
+      "n_flipped": 2393,
+      "effectiveness": 0.624804177545692,
+      "recourse_cost_sum": 43008.62892083976,
+      "cost": 17.972682373940557,
+      "numerical_changed_count": 2,
+      "categorical_changed_count": 3,
+      "numerical_sparsity": 0.5,
+      "categorical_sparsity": 0.375,
+      "feature_type_bias": 0.125,
+      "feature_type_balance_score": 0.875,
+      "violation_count": 2,
+      "violation_features": [
+        "age",
+        "native.country"
+      ],
+      "semi_actionable_features": [
+        "education",
+        "occupation"
+      ],
+      "weakly_actionable_features": [],
+      "actionable_features": [
+        "hours.per.week"
+      ],
+      "non_actionable_features": [],
+      "sensitive_features": [
+        "native.country"
+      ],
+      "immutable_or_restricted_features": [
+        "age",
+        "native.country"
+      ],
+      "dataset_specific_non_actionable_features": [],
+      "soft_warnings": [
+        "hours.per.week change greater than 40"
+      ],
+      "normalized_cost": 0.9986026674746561,
+      "normalized_violation_count": 0.6666666666666666,
+      "relative_effectiveness": 1.0,
+      "ftb_eligible": true,
+      "score": -0.5749163559492393,
+      "ftb_score": 0.29591697738409406,
+      "selection_strategy": "max-eff",
+      "method_name": "TabGLANCE-max-eff"
+    }
+  ],
+  "feature-type-bias-aware": [
+    {
+      "cluster_id": 0,
+      "cluster_size": 2829,
+      "action_id": 2,
+      "selected_action": {
+        "age": 10.949419069730318,
+        "capital.gain": 0.0,
+        "capital.loss": 0.0,
+        "hours.per.week": 46.41212854003906,
+        "workclass": "-",
+        "education": "Bachelors",
+        "marital.status": "-",
+        "occupation": "Prof-specialty",
+        "relationship": "-",
+        "race": "-",
+        "sex": "-",
+        "native.country": "Other"
+      },
+      "changed_features": [
+        "age",
+        "education",
+        "hours.per.week",
+        "native.country",
+        "occupation"
+      ],
+      "changes": {
+        "age": {
+          "type": "numerical",
+          "value": 10.949419069730318
+        },
+        "hours.per.week": {
+          "type": "numerical",
+          "value": 46.41212854003906
+        },
+        "education": {
+          "type": "categorical",
+          "value": "Bachelors"
+        },
+        "occupation": {
+          "type": "categorical",
+          "value": "Prof-specialty"
+        },
+        "native.country": {
+          "type": "categorical",
+          "value": "Other"
+        }
+      },
+      "n_flipped": 1941,
+      "effectiveness": 0.6861081654294804,
+      "recourse_cost_sum": 17369.78854602979,
+      "cost": 8.948886422477997,
+      "numerical_changed_count": 2,
+      "categorical_changed_count": 3,
+      "numerical_sparsity": 0.5,
+      "categorical_sparsity": 0.375,
+      "feature_type_bias": 0.125,
+      "feature_type_balance_score": 0.875,
+      "violation_count": 2,
+      "violation_features": [
+        "age",
+        "native.country"
+      ],
+      "semi_actionable_features": [
+        "education",
+        "occupation"
+      ],
+      "weakly_actionable_features": [],
+      "actionable_features": [
+        "hours.per.week"
+      ],
+      "non_actionable_features": [],
+      "sensitive_features": [
+        "native.country"
+      ],
+      "immutable_or_restricted_features": [
+        "age",
+        "native.country"
+      ],
+      "dataset_specific_non_actionable_features": [],
+      "soft_warnings": [
+        "hours.per.week change greater than 40"
+      ],
+      "normalized_cost": 0.6331297241468283,
+      "normalized_violation_count": 0.6666666666666666,
+      "relative_effectiveness": 1.0,
+      "ftb_eligible": true,
+      "score": -0.44051777939988535,
+      "ftb_score": 0.430315553933448,
+      "ftb_gate_fallback": false,
+      "ftb_eligible_candidate_count": 2,
+      "selection_strategy": "feature-type-bias-aware",
+      "method_name": "FTB-TabGLANCE"
+    },
+    {
+      "cluster_id": 46,
+      "cluster_size": 2226,
+      "action_id": 233,
+      "selected_action": {
+        "age": 5.068199157714844,
+        "capital.gain": 0.0,
+        "capital.loss": 3643.295654296875,
+        "hours.per.week": 34.56474304199219,
+        "workclass": "-",
+        "education": "Doctorate",
+        "marital.status": "Separated",
+        "occupation": "Transport-moving",
+        "relationship": "-",
+        "race": "-",
+        "sex": "-",
+        "native.country": "Other"
+      },
+      "changed_features": [
+        "age",
+        "capital.loss",
+        "education",
+        "hours.per.week",
+        "marital.status",
+        "native.country",
+        "occupation"
+      ],
+      "changes": {
+        "age": {
+          "type": "numerical",
+          "value": 5.068199157714844
+        },
+        "capital.loss": {
+          "type": "numerical",
+          "value": 3643.295654296875
+        },
+        "hours.per.week": {
+          "type": "numerical",
+          "value": 34.56474304199219
+        },
+        "education": {
+          "type": "categorical",
+          "value": "Doctorate"
+        },
+        "marital.status": {
+          "type": "categorical",
+          "value": "Separated"
+        },
+        "occupation": {
+          "type": "categorical",
+          "value": "Transport-moving"
+        },
+        "native.country": {
+          "type": "categorical",
+          "value": "Other"
+        }
+      },
+      "n_flipped": 2147,
+      "effectiveness": 0.9645103324348607,
+      "recourse_cost_sum": 35171.30504618523,
+      "cost": 16.381604586020135,
+      "numerical_changed_count": 3,
+      "categorical_changed_count": 4,
+      "numerical_sparsity": 0.75,
+      "categorical_sparsity": 0.5,
+      "feature_type_bias": 0.25,
+      "feature_type_balance_score": 0.75,
+      "violation_count": 3,
+      "violation_features": [
+        "age",
+        "marital.status",
+        "native.country"
+      ],
+      "semi_actionable_features": [
+        "education",
+        "occupation"
+      ],
+      "weakly_actionable_features": [
+        "capital.loss"
+      ],
+      "actionable_features": [
+        "hours.per.week"
+      ],
+      "non_actionable_features": [
+        "marital.status"
+      ],
+      "sensitive_features": [
+        "native.country"
+      ],
+      "immutable_or_restricted_features": [
+        "age",
+        "native.country"
+      ],
+      "dataset_specific_non_actionable_features": [],
+      "soft_warnings": [
+        "very large capital.loss change",
+        "education -> Doctorate is high-effort semi-actionable"
+      ],
+      "normalized_cost": 0.7713471048798499,
+      "normalized_violation_count": 0.75,
+      "relative_effectiveness": 0.9794708029197081,
+      "ftb_eligible": true,
+      "score": -0.6897590885411092,
+      "ftb_score": 0.6102409114588907,
+      "ftb_gate_fallback": false,
+      "ftb_eligible_candidate_count": 15,
+      "selection_strategy": "feature-type-bias-aware",
+      "method_name": "FTB-TabGLANCE"
+    },
+    {
+      "cluster_id": 88,
+      "cluster_size": 4618,
+      "action_id": 365,
+      "selected_action": {
+        "age": -2.76849365234375,
+        "capital.gain": -1263.9999999997667,
+        "capital.loss": 0.0,
+        "hours.per.week": 73.41390991210938,
+        "workclass": "-",
+        "education": "Assoc-acdm",
+        "marital.status": "Married-civ-spouse",
+        "occupation": "Exec-managerial",
+        "relationship": "-",
+        "race": "-",
+        "sex": "-",
+        "native.country": "Other"
+      },
+      "changed_features": [
+        "age",
+        "capital.gain",
+        "education",
+        "hours.per.week",
+        "marital.status",
+        "native.country",
+        "occupation"
+      ],
+      "changes": {
+        "age": {
+          "type": "numerical",
+          "value": -2.76849365234375
+        },
+        "capital.gain": {
+          "type": "numerical",
+          "value": -1263.9999999997667
+        },
+        "hours.per.week": {
+          "type": "numerical",
+          "value": 73.41390991210938
+        },
+        "education": {
+          "type": "categorical",
+          "value": "Assoc-acdm"
+        },
+        "marital.status": {
+          "type": "categorical",
+          "value": "Married-civ-spouse"
+        },
+        "occupation": {
+          "type": "categorical",
+          "value": "Exec-managerial"
+        },
+        "native.country": {
+          "type": "categorical",
+          "value": "Other"
+        }
+      },
+      "n_flipped": 4247,
+      "effectiveness": 0.9196621914248593,
+      "recourse_cost_sum": 47989.67404780947,
+      "cost": 11.299664244833876,
+      "numerical_changed_count": 3,
+      "categorical_changed_count": 4,
+      "numerical_sparsity": 0.75,
+      "categorical_sparsity": 0.5,
+      "feature_type_bias": 0.25,
+      "feature_type_balance_score": 0.75,
+      "violation_count": 3,
+      "violation_features": [
+        "age",
+        "marital.status",
+        "native.country"
+      ],
+      "semi_actionable_features": [
+        "education",
+        "occupation"
+      ],
+      "weakly_actionable_features": [
+        "capital.gain"
+      ],
+      "actionable_features": [
+        "hours.per.week"
+      ],
+      "non_actionable_features": [
+        "marital.status"
+      ],
+      "sensitive_features": [
+        "native.country"
+      ],
+      "immutable_or_restricted_features": [
+        "age",
+        "native.country"
+      ],
+      "dataset_specific_non_actionable_features": [],
+      "soft_warnings": [
+        "hours.per.week change greater than 40",
+        "very large capital.gain change"
+      ],
+      "normalized_cost": 0.4304424033153647,
+      "normalized_violation_count": 0.75,
+      "relative_effectiveness": 0.9208586296617519,
+      "ftb_eligible": true,
+      "score": -0.6664262892382137,
+      "ftb_score": 0.6335737107617863,
+      "ftb_gate_fallback": false,
+      "ftb_eligible_candidate_count": 2,
+      "selection_strategy": "feature-type-bias-aware",
+      "method_name": "FTB-TabGLANCE"
+    },
+    {
+      "cluster_id": 90,
+      "cluster_size": 3830,
+      "action_id": 6,
+      "selected_action": {
+        "age": 44.57135522670092,
+        "capital.gain": 0.0,
+        "capital.loss": 0.0,
+        "hours.per.week": 58.6629130901206,
+        "workclass": "-",
+        "education": "Bachelors",
+        "marital.status": "-",
+        "occupation": "Prof-specialty",
+        "relationship": "-",
+        "race": "-",
+        "sex": "-",
+        "native.country": "Other"
+      },
+      "changed_features": [
+        "age",
+        "education",
+        "hours.per.week",
+        "native.country",
+        "occupation"
+      ],
+      "changes": {
+        "age": {
+          "type": "numerical",
+          "value": 44.57135522670092
+        },
+        "hours.per.week": {
+          "type": "numerical",
+          "value": 58.6629130901206
+        },
+        "education": {
+          "type": "categorical",
+          "value": "Bachelors"
+        },
+        "occupation": {
+          "type": "categorical",
+          "value": "Prof-specialty"
+        },
+        "native.country": {
+          "type": "categorical",
+          "value": "Other"
+        }
+      },
+      "n_flipped": 2248,
+      "effectiveness": 0.5869451697127938,
+      "recourse_cost_sum": 33244.08908527295,
+      "cost": 14.788295856438145,
+      "numerical_changed_count": 2,
+      "categorical_changed_count": 3,
+      "numerical_sparsity": 0.5,
+      "categorical_sparsity": 0.375,
+      "feature_type_bias": 0.125,
+      "feature_type_balance_score": 0.875,
+      "violation_count": 2,
+      "violation_features": [
+        "age",
+        "native.country"
+      ],
+      "semi_actionable_features": [
+        "education",
+        "occupation"
+      ],
+      "weakly_actionable_features": [],
+      "actionable_features": [
+        "hours.per.week"
+      ],
+      "non_actionable_features": [],
+      "sensitive_features": [
+        "native.country"
+      ],
+      "immutable_or_restricted_features": [
+        "age",
+        "native.country"
+      ],
+      "dataset_specific_non_actionable_features": [],
+      "soft_warnings": [
+        "hours.per.week change greater than 40"
+      ],
+      "normalized_cost": 0.663184843532282,
+      "normalized_violation_count": 0.6666666666666666,
+      "relative_effectiveness": 0.93940660259089,
+      "ftb_eligible": true,
+      "score": -0.5456917989936627,
+      "ftb_score": 0.3251415343396707,
+      "ftb_gate_fallback": false,
+      "ftb_eligible_candidate_count": 18,
+      "selection_strategy": "feature-type-bias-aware",
+      "method_name": "FTB-TabGLANCE"
+    }
+  ]
+}

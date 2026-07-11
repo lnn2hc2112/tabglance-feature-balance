@@ -1,0 +1,8 @@
+python: 3.10.4 (main, Mar 31 2022, 03:37:37) [Clang 12.0.0 ]
+platform: macOS-15.6-arm64-arm-64bit
+cwd: /Users/cadangg/Documents/PPNCKH/TabGLANCE_v2/TABCF
+torch: 2.1.1
+cuda_available: False
+numpy: 1.23.5
+pandas: 1.5.3
+sklearn: 1.1.3
