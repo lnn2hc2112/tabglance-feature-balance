@@ -1,51 +1,29 @@
-# TabGLANCE Feature-Balance Experiments
+# GLANCE and TabGLANCE on Adult Income
 
-Reproducible research workspace for comparing four global counterfactual
-explanation variants on the Adult Income dataset:
+Minimal reproducible repository for comparing:
 
-1. **GLANCE Global** with DiCE candidates.
-2. **TabGLANCE** with TabCF latent-space candidates.
-3. **Actionable TabGLANCE** with post-hoc constraint-aware selection.
-4. **FTB-TabGLANCE** with diversified candidates and feature-type-bias-aware
-   selection.
+1. **GLANCE Global**, using DiCE as the local counterfactual generator.
+2. **TabGLANCE**, using pretrained TabCF encoder/decoder models and an optional
+   latent-aware cluster merge.
 
-The repository includes the processed Adult data, pretrained TabCF encoder and
-decoder, the pretrained black-box MLP, experiment runners, progress/timing
-instrumentation, run guides, and curated reference outputs.
-
-## Important interpretation
-
-The current unrestricted GLANCE baseline achieves 100% effectiveness and the
-lowest reported recourse cost by selecting four numerical-only actions that add
-roughly 47k--58k to `capital.gain`. These results are strong under the reported
-metrics but are not automatically plausible or actionable. FTB-TabGLANCE has
-lower effectiveness but the lowest feature-type bias and mixed numerical plus
-categorical actions.
-
-Do not interpret feature-type balance as actionability. The reference
-Actionable and FTB runs still report a 100% hard-constraint violation rate
-because TabCF candidate generation did not enforce immutable-feature masks.
+The repository contains only the runtime code, processed Adult data, pretrained
+artifacts, progress/timing instrumentation, and the two reference experiment
+logs needed for this comparison.
 
 ## Reference results
 
-Lower cost and lower feature-type bias are better; higher effectiveness is
-better. Bias values below use the normalized definition
-`abs(numerical_changed / 4 - categorical_changed / 8)`.
+Higher effectiveness is better; lower cost and lower feature-type bias are
+better.
 
-| Method / selection | Effectiveness | Mean cost | Mean feature-type bias |
+| Method | Effectiveness | Mean recourse cost | Mean feature-type bias |
 |---|---:|---:|---:|
-| GLANCE Global -- DiCE | **100.00%** | **4.7030** | 0.25000 |
-| TabGLANCE -- max effectiveness | 99.26% | 10.8639 | 0.40625 |
-| FTB candidate pool -- max effectiveness | 98.56% | 13.2795 | 0.28125 |
-| FTB-TabGLANCE | 94.34% | 10.9967 | **0.18750** |
-| Actionable pool -- max effectiveness | 96.61% | 12.0967 | 0.31250 |
-| Actionable -- cost-aware | 94.12% | 12.3101 | 0.28125 |
-| Actionable -- filter/cost threshold | 96.10% | 12.9173 | 0.28125 |
+| GLANCE Global -- DiCE | **100.00%** | **4.7030** | **0.25000** |
+| TabGLANCE -- TabCF, iter=250 | 99.26% | 10.8639 | 0.40625 |
 
-Under these three metrics alone, GLANCE is the strongest overall baseline. For
-the research objective of mixed numerical/categorical explanations,
-FTB-TabGLANCE provides the best balance. See [`results/README.md`](results/README.md)
-for caveats and output locations.
+The GLANCE reference actions all increase `capital.gain` by roughly 47k--58k.
+They score well under the reported metrics but should be interpreted with
+care: effectiveness and cost alone do not establish plausibility or real-world
+actionability.
 
 ## Repository layout
 
@@ -54,25 +32,24 @@ for caveats and output locations.
 ├── GLANCE/
 │   ├── run_glance_baseline_adult.py
 │   ├── run_tabglance_adult.py
-│   ├── actionable_tabglance/
-│   ├── src/glance/
-│   └── docs/
+│   ├── scripts/check_environment.py
+│   └── src/glance/
 ├── TABCF/
 │   ├── data/adult/
-│   ├── tabcf/vae/ckpt/adult/
-│   └── ...
+│   ├── src/
+│   ├── tabcf/
+│   └── utils_train.py
 ├── results/
 │   ├── glance_global/
 │   ├── tabglance_iter250/
-│   ├── actionable/
-│   └── ftb/
+│   └── comparison_summary.csv
 ├── requirements-mac.txt
 └── README.md
 ```
 
-## Included inference artifacts
+## Included artifacts
 
-The following files are bundled so retraining is not required:
+No retraining is required. The repository includes:
 
 ```text
 TABCF/data/adult/black_box_mlp_hidden_16.pkl
@@ -82,17 +59,23 @@ TABCF/tabcf/vae/ckpt/adult/
     decoder.pt
 ```
 
-Processed data is available at:
+Runtime data:
 
 ```text
 TABCF/data/adult/train.csv
 TABCF/data/adult/test.csv
 TABCF/data/adult/info.json
+TABCF/data/adult/X_num_train.npy
+TABCF/data/adult/X_num_test.npy
+TABCF/data/adult/X_cat_train.npy
+TABCF/data/adult/X_cat_test.npy
+TABCF/data/adult/y_train.npy
+TABCF/data/adult/y_test.npy
 ```
 
 ## macOS setup
 
-The validated local environment uses Python 3.10 on Apple Silicon.
+The verified environment uses Python 3.10 on Apple Silicon.
 
 ```bash
 conda create -n tabglance-fb python=3.10 -y
@@ -101,34 +84,56 @@ conda activate tabglance-fb
 python -m pip install --upgrade "pip<27" "setuptools<82" wheel
 python -m pip install -r requirements-mac.txt
 
-# libzero declares torch<2, while the tested code uses torch 2.1.1.
-# Install it without dependency resolution, then restore the tested torch.
+# libzero declares torch<2, while this repository is validated with torch 2.1.1.
 python -m pip install libzero==0.0.3.dev7 --no-deps
 python -m pip install torch==2.1.1
 
 python -m pip install -e GLANCE
 ```
 
-Verify the environment:
+Verify dependencies and artifacts:
 
 ```bash
-python -c "import torch, pandas, sklearn, dice_ml, zero; \
-print('torch:', torch.__version__); \
-print('pandas:', pandas.__version__); \
-print('sklearn:', sklearn.__version__); \
-print('zero.iter_batches:', hasattr(zero, 'iter_batches'))"
+cd GLANCE
+python scripts/check_environment.py
+cd ..
 ```
 
-Expected core versions:
+## Smoke tests
 
-```text
-torch: 2.1.1
-pandas: 1.5.3
-sklearn: 1.1.3
-zero.iter_batches: True
+Run these after cloning or changing dependencies.
+
+### GLANCE smoke test
+
+```bash
+cd GLANCE
+
+python -u run_glance_baseline_adult.py \
+  --generator Dice \
+  --n-affected 100 \
+  --initial-clusters 3 \
+  --final-clusters 2 \
+  --n-local-cfs 1
 ```
 
-## Run GLANCE Global baseline
+### TabGLANCE smoke test
+
+```bash
+cd GLANCE
+
+python -u run_tabglance_adult.py \
+  --initial-clusters 3 \
+  --final-clusters 2 \
+  --n-local-cfs 1 \
+  --max-iter 20 \
+  --latent-weight 0.5 \
+  --seed 13
+```
+
+Both commands should finish with `GLOBAL EFFECTIVENESS` and
+`MEAN RECOURSE COST` and no traceback.
+
+## Full GLANCE run with realtime progress and log
 
 ```bash
 cd GLANCE
@@ -146,12 +151,7 @@ caffeinate -dims python -u run_glance_baseline_adult.py \
   2>&1 | tee "$LOG"
 ```
 
-The reference run used all features to match the unrestricted candidate search
-space of the existing TabGLANCE runs. For a hard-actionability experiment, the
-same immutable-feature policy must be enforced in every method, including
-inside TabCF optimization.
-
-## Run TabGLANCE
+## Full TabGLANCE run with realtime progress and log
 
 ```bash
 cd GLANCE
@@ -170,54 +170,18 @@ caffeinate -dims python -u run_tabglance_adult.py \
   2>&1 | tee "$LOG"
 ```
 
-## Run Actionable TabGLANCE
+`python -u` provides unbuffered output, `2>&1 | tee` displays progress while
+saving the complete log, and `caffeinate -dims` prevents macOS sleep during the
+run.
 
-```bash
-cd GLANCE
+## Results
 
-caffeinate -dims python -u -m actionable_tabglance.run_actionable_tabglance \
-  --dataset adult \
-  --model tabcf-mlp \
-  --candidate-generator tabcf \
-  --initial-clusters 100 \
-  --final-clusters 4 \
-  --n-local-cfs 10 \
-  --max-iter 250 \
-  --latent-weight 0.5 \
-  --selection-strategies max-eff actionable-cost-aware actionable-filter-cost-threshold \
-  --alpha 1.0 \
-  --beta 0.2 \
-  --gamma 0.5 \
-  --tau 0.95 \
-  --seed 42 \
-  --output-dir outputs \
-  --save-candidate-pools
-```
-
-## Run FTB-TabGLANCE
-
-The detailed command, parameter meanings, smoke test, and output checks are in:
-
-- [`GLANCE/FEATURE_TYPE_BIAS_AWARE_TABGLANCE_RUN_GUIDE.md`](GLANCE/FEATURE_TYPE_BIAS_AWARE_TABGLANCE_RUN_GUIDE.md)
-- [`GLANCE/ACTIONABLE_TABGLANCE_RUN_GUIDE.md`](GLANCE/ACTIONABLE_TABGLANCE_RUN_GUIDE.md)
-
-## Reproducibility notes
-
-- GLANCE and the reference TabGLANCE run use seed 13.
-- Actionable and FTB reference runs use seed 42.
-- Cross-run comparisons are therefore descriptive. For publication-quality
-  evidence, rerun every method with the same set of at least five seeds and
-  report mean and standard deviation.
-- GLANCE uses DiCE candidates and no latent metric. TabGLANCE and FTB use TabCF
-  candidates and latent weight 0.5; `max_iter` is a TabCF-specific parameter.
-- The current numerical cost can understate the real-world difficulty of
-  extreme `capital.gain` changes. Report plausibility, data support,
-  out-of-range rate, mixed-action rate, and actionability violations alongside
-  effectiveness, cost, and feature-type bias.
+See [`results/README.md`](results/README.md) and
+[`results/comparison_summary.csv`](results/comparison_summary.csv).
 
 ## Upstream attribution
 
-This workspace builds on:
+This repository builds on:
 
 - [AutoFairAthenaRC/GLANCE](https://github.com/AutoFairAthenaRC/GLANCE)
 - [pearngoc/PPNCKH](https://github.com/pearngoc/PPNCKH)

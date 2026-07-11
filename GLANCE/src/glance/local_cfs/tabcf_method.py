@@ -73,7 +73,6 @@ class TabCFMethod(LocalCounterfactualMethod):
         validity_weight: float = 1.0,
         input_proximity_weight: float = 0.5,
         latent_proximity_weight: float = 0.5,
-        latent_jitter_std: float = 0.0,
     ) -> "TabCFMethod":
         from tabcf.sample import Decoder_Black_Box
 
@@ -90,7 +89,6 @@ class TabCFMethod(LocalCounterfactualMethod):
         self.validity_weight = validity_weight
         self.input_proximity_weight = input_proximity_weight
         self.latent_proximity_weight = latent_proximity_weight
-        self.latent_jitter_std = max(0.0, float(latent_jitter_std))
         self.progress_update_every = max(1, min(50, max_iter // 20 if max_iter >= 20 else 1))
 
         # Build index mapping once for DataFrame reconstruction
@@ -127,7 +125,7 @@ class TabCFMethod(LocalCounterfactualMethod):
             print(
                 f"[{_timestamp()}] TabCF optimize start{context}: "
                 f"instances={num_instances}, local_cfs={num_counterfactuals}, "
-                f"max_iter={self.max_iter}, latent_jitter_std={self.latent_jitter_std}, "
+                f"max_iter={self.max_iter}, "
                 f"total_steps={total_steps}"
             )
 
@@ -151,13 +149,7 @@ class TabCFMethod(LocalCounterfactualMethod):
                     z_orig = self.decoder_bb.encode_z(x_ohe_t)  # [latent_dim]
 
                 for cf_idx in range(1, num_counterfactuals + 1):
-                    # Preserve the first restart as the original TABCF search.
-                    # Later restarts receive small seeded latent perturbations,
-                    # widening the candidate pool without changing the VAE.
-                    z_start = z_orig.clone().detach()
-                    if cf_idx > 1 and self.latent_jitter_std > 0.0:
-                        z_start = z_start + torch.randn_like(z_start) * self.latent_jitter_std
-                    z_cf = z_start.requires_grad_(True)
+                    z_cf = z_orig.clone().detach().requires_grad_(True)
                     optimizer = torch.optim.Adam([z_cf], lr=self.lr)
                     pending_updates = 0
                     last_loss = None

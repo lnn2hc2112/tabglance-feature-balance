@@ -28,11 +28,9 @@ env/
 
 # Generated experiment outputs (curated reference results live in /results)
 GLANCE/outputs/
-GLANCE/outputs_smoke_ftb/
 outputs/
 TABCF/counterfactual_results/
 
 # Large reproducible intermediate arrays
 TABCF/**/train_z.npy
 TABCF/**/test_z.npy
-

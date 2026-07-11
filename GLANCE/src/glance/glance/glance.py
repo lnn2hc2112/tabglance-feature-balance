@@ -344,14 +344,6 @@ class GLANCE(GlobalCounterfactualMethod):
             f"[{_timestamp()}] Merge clusters done: "
             f"elapsed={_format_elapsed(time.perf_counter() - phase_start)}"
         )
-        # Keep final candidate pools for downstream Actionable TabGLANCE
-        # selection. This is intentionally a read-only hook: the baseline
-        # max-eff selection below remains unchanged.
-        self.final_cluster_instances = clusters
-        self.final_candidate_actions = cluster_expl_actions
-        self.final_cluster_centroids = cluster_centroids
-        self.final_candidate_explanations = cluster_explanations
-
         phase_start = time.perf_counter()
         print(f"[{_timestamp()}] Evaluate final cluster actions start")
         clusters_res, total_eff, total_cost = cluster_results(

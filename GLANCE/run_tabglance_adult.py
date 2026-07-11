@@ -20,7 +20,6 @@ import json
 import argparse
 import time
 from datetime import datetime
-from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -93,14 +92,6 @@ def main():
                         help='Weight for latent-space distance in merge heuristic (0 = disabled)')
     parser.add_argument('--max-iter',         type=int, default=5000,
                         help='Gradient descent iterations per CF')
-    parser.add_argument('--selection-strategies', nargs='+', default=['max-eff'],
-                        help='Optional Actionable TabGLANCE strategies to compare')
-    parser.add_argument('--alpha', type=float, default=1.0)
-    parser.add_argument('--beta', type=float, default=0.2)
-    parser.add_argument('--gamma', type=float, default=0.5)
-    parser.add_argument('--tau', type=float, default=0.95)
-    parser.add_argument('--save-candidate-pools', action='store_true')
-    parser.add_argument('--output-dir', default='outputs')
     parser.add_argument('--seed', type=int, default=13)
     args = parser.parse_args()
     print(
@@ -120,7 +111,6 @@ def main():
     cat_cols    = [info['column_names'][i] for i in info['cat_col_idx']]
     target_col  = info['target_col']
     target_cls  = info['target_class']   # e.g. '>50K'
-    neg_cls     = info['negative_class'] # e.g. '<=50K'
 
     train_df = pd.read_csv(f'{DATA_DIR}/train.csv')
     test_df  = pd.read_csv(f'{DATA_DIR}/test.csv')
@@ -199,8 +189,6 @@ def main():
     # Store models in info for split_num_cat_target
     info['pre_decoder'] = pre_decoder
     info['token_dim']   = TOKEN_DIM
-
-    idx_name_mapping = {int(k): v for k, v in info['idx_name_mapping'].items()}
 
     # ── Fit TabCFMethod ──────────────────────────────────────────────────────
     phase_start = time.perf_counter()
@@ -282,59 +270,6 @@ def main():
     )
 
     eff, cost, clusters, clusters_res, chosen_actions, final_costs = glance.explain_group(affected)
-
-    run_actionable_layer = (
-        args.save_candidate_pools
-        or args.selection_strategies != ['max-eff']
-    )
-    if run_actionable_layer:
-        from actionable_tabglance.evaluation import build_comparison_metrics
-        from actionable_tabglance.reporting import print_concise_interpretation, save_outputs
-        from actionable_tabglance.selection import compare_selection_strategies
-
-        action_start = time.perf_counter()
-        print(f"[{timestamp()}] Actionable TabGLANCE selection layer start")
-        pools, actionability_results = compare_selection_strategies(
-            model=model,
-            instances=affected,
-            clusters=glance.final_cluster_instances,
-            cluster_expl_actions=glance.final_candidate_actions,
-            dist_func_dataframe=glance.dist_func_dataframe,
-            numerical_features_names=num_cols,
-            categorical_features_names=cat_cols,
-            strategies=args.selection_strategies,
-            alpha=args.alpha,
-            beta=args.beta,
-            gamma=args.gamma,
-            tau=args.tau,
-        )
-        output_base = Path(args.output_dir)
-        if not output_base.is_absolute():
-            output_base = Path(__file__).resolve().parent / output_base
-        output_path = output_base / f"actionable_tabglance_{datetime.now().strftime('%Y%m%d_%H%M%S')}"
-        save_outputs(
-            output_dir=output_path,
-            pools=pools if args.save_candidate_pools else {},
-            results=actionability_results,
-            final_clusters=glance.final_cluster_instances,
-            run_config={
-                **vars(args),
-                "dataset": DATANAME,
-                "train_size": len(train_df),
-                "test_size": len(test_df),
-                "affected_instances": len(affected),
-                "baseline_explain_group_effectiveness": int(eff),
-                "baseline_explain_group_mean_cost": float(cost / eff) if eff else None,
-            },
-            elapsed_time=time.perf_counter() - action_start,
-            errors_and_warnings=[],
-        )
-        metrics_df = build_comparison_metrics(
-            actionability_results,
-            elapsed_time=time.perf_counter() - action_start,
-        )
-        print_concise_interpretation(metrics_df)
-        print(f"[{timestamp()}] Actionable TabGLANCE outputs saved to: {output_path}")
 
     # ── Print results ─────────────────────────────────────────────────────────
     print(f"\n{'='*60}")
